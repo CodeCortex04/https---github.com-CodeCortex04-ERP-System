@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CalendarDays, ClipboardList, FileSignature, TrendingUp, Clock, Users } from 'lucide-react';
+import { CalendarDays, ClipboardList, FileSignature, TrendingUp, Clock, Users, UserCog, Mail } from 'lucide-react';
 import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const stats = [
   { title: 'Today\'s Classes', value: '4', icon: <CalendarDays className="h-6 w-6 text-muted-foreground" /> },
@@ -17,12 +18,41 @@ const features = [
     { title: "Teaching Hours", icon: <Clock className="h-8 w-8 text-primary" />, href: "#" },
 ];
 
+const user = {
+  name: 'Dr. Evelyn Reed',
+  email: 'e.reed@codecortex.edu',
+  avatar: 'https://i.pravatar.cc/150?u=faculty',
+  role: 'Faculty',
+  department: 'Computer Science'
+};
+
 export default function FacultyDashboardPage() {
   return (
     <div className="space-y-8">
-      <div>
-        <h2 className="text-3xl font-bold tracking-tight">Faculty Dashboard</h2>
-        <p className="text-muted-foreground">Teaching and student guidance management.</p>
+      <div className="flex justify-between items-start">
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight">Welcome, {user.name.split(' ')[0]}!</h2>
+          <p className="text-muted-foreground">Here are your teaching and student guidance tools.</p>
+        </div>
+        <Card className="w-full max-w-sm">
+          <CardContent className="p-4 flex items-center gap-4">
+            <Avatar className="h-16 w-16">
+              <AvatarImage src={user.avatar} alt={user.name} />
+              <AvatarFallback>{user.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+            </Avatar>
+            <div className="space-y-1">
+              <p className="text-lg font-semibold">{user.name}</p>
+              <div className="flex items-center text-sm text-muted-foreground">
+                <UserCog className="h-4 w-4 mr-2" />
+                <span>{user.role} ({user.department})</span>
+              </div>
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Mail className="h-4 w-4 mr-2" />
+                <span>{user.email}</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">

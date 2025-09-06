@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { TrendingUp, CalendarCheck, CircleDollarSign, MessageSquare, BookOpen, Percent } from 'lucide-react';
+import { TrendingUp, CalendarCheck, CircleDollarSign, MessageSquare, BookOpen, Percent, UserCog, Mail } from 'lucide-react';
 import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const stats = [
   { title: 'Child\'s Attendance', value: '92%', icon: <Percent className="h-6 w-6 text-muted-foreground" /> },
@@ -17,13 +18,43 @@ const features = [
     { title: "Results Overview", icon: <BookOpen className="h-8 w-8 text-primary" />, href: "#" },
 ];
 
+const user = {
+    name: 'Sarah Johnson',
+    email: 's.johnson@email.com',
+    avatar: 'https://i.pravatar.cc/150?u=parent',
+    role: 'Parent',
+    studentName: 'Alex Johnson'
+};
+
 export default function ParentDashboardPage() {
   return (
     <div className="space-y-8">
-      <div>
-        <h2 className="text-3xl font-bold tracking-tight">Parent Dashboard</h2>
-        <p className="text-muted-foreground">Monitor your child's academic progress and activities.</p>
-      </div>
+        <div className="flex justify-between items-start">
+            <div>
+                <h2 className="text-3xl font-bold tracking-tight">Welcome, {user.name.split(' ')[0]}!</h2>
+                <p className="text-muted-foreground">Here's an overview of {user.studentName}'s progress.</p>
+            </div>
+            <Card className="w-full max-w-sm">
+                <CardContent className="p-4 flex items-center gap-4">
+                    <Avatar className="h-16 w-16">
+                    <AvatarImage src={user.avatar} alt={user.name} />
+                    <AvatarFallback>{user.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                    </Avatar>
+                    <div className="space-y-1">
+                    <p className="text-lg font-semibold">{user.name}</p>
+                    <div className="flex items-center text-sm text-muted-foreground">
+                        <UserCog className="h-4 w-4 mr-2" />
+                        <span>{user.role} (for {user.studentName})</span>
+                    </div>
+                    <div className="flex items-center text-sm text-muted-foreground">
+                        <Mail className="h-4 w-4 mr-2" />
+                        <span>{user.email}</span>
+                    </div>
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
