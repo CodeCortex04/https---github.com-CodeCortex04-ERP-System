@@ -1,43 +1,84 @@
 import Link from "next/link";
-import { ArrowRight, BookUser, GraduationCap, Shield, UserSquare, Home as HomeIcon } from "lucide-react";
+import { ArrowRight, BookUser, GraduationCap, Shield, UserSquare, Home as HomeIcon, CheckCircle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const roles = [
   {
     name: "Administrator",
-    description: "Full system oversight and user management.",
-    icon: <Shield className="h-12 w-12 text-primary" />,
+    description: "Complete system management and oversight.",
+    icon: <Shield className="h-8 w-8 text-primary" />,
     href: "/admin",
+    features: [
+      "Faculty & Student Management",
+      "Fee Collection Overview",
+      "Results & Analytics",
+      "Document Verification",
+      "System Reports",
+    ],
+    buttonText: "Admin Login",
   },
   {
     name: "Faculty",
-    description: "Manage classes, track student progress.",
-    icon: <BookUser className="h-12 w-12 text-primary" />,
+    description: "Teaching and student guidance management.",
+    icon: <BookUser className="h-8 w-8 text-primary" />,
     href: "/faculty",
+    features: [
+        "Class Scheduling",
+        "Attendance Management",
+        "Result Entry",
+        "Student Progress",
+        "Teaching Hours",
+    ],
+    buttonText: "Faculty Login",
   },
   {
     name: "Student",
-    description: "Access courses, grades, and schedules.",
-    icon: <GraduationCap className="h-12 w-12 text-primary" />,
+    description: "Academic progress and hostel management.",
+    icon: <GraduationCap className="h-8 w-8 text-primary" />,
     href: "/student",
+    features: [
+        "Academic Calendar",
+        "Attendance Tracking",
+        "Fee Payment",
+        "Exam Forms",
+        "Document Submission",
+    ],
+    buttonText: "Student Login",
   },
   {
     name: "Parent",
-    description: "Monitor academic progress and communicate.",
-    icon: <UserSquare className="h-12 w-12 text-primary" />,
+    description: "Monitor child's academic progress and activities.",
+    icon: <UserSquare className="h-8 w-8 text-primary" />,
     href: "/parent",
+    features: [
+        "Academic Progress",
+        "Attendance Monitoring",
+        "Fee Status",
+        "Communication",
+        "Results Overview",
+    ],
+    buttonText: "Parent Login",
   },
   {
     name: "Warden",
-    description: "Oversee hostel management and residents.",
-    icon: <HomeIcon className="h-12 w-12 text-primary" />,
+    description: "Hostel management and student welfare.",
+    icon: <HomeIcon className="h-8 w-8 text-primary" />,
     href: "/warden",
+    features: [
+        "Hostel Management",
+        "Fee Collection",
+        "Gate Pass Approvals",
+        "Student Information",
+        "Occupancy Reports",
+    ],
+    buttonText: "Warden Login",
   },
 ];
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8 bg-background">
+    <main className="flex min-h-screen flex-col items-center p-8 bg-background">
       <div className="text-center mb-12">
         <h1 className="text-5xl md:text-7xl font-bold text-foreground">
           CodeCortex ERP
@@ -46,28 +87,43 @@ export default function Home() {
           A unified platform for seamless educational management. Select your portal to begin.
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl">
         {roles.map((role) => (
-          <Link href={role.href} key={role.name} className="group">
-            <Card className="h-full flex flex-col transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-              <CardHeader>
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-secondary rounded-lg">
-                    {role.icon}
-                  </div>
-                  <CardTitle className="text-2xl text-foreground mt-1">{role.name}</CardTitle>
+          <Card key={role.name} className="flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+            <CardHeader>
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-primary/10 rounded-lg">
+                  {role.icon}
                 </div>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <CardDescription className="text-base text-muted-foreground">{role.description}</CardDescription>
-              </CardContent>
-              <div className="flex justify-end p-6 pt-0">
-                  <ArrowRight className="h-6 w-6 text-muted-foreground group-hover:text-foreground transition-colors duration-300" />
+                <div>
+                  <CardTitle className="text-2xl text-foreground">{role.name}</CardTitle>
+                  <CardDescription className="text-sm">{role.description}</CardDescription>
+                </div>
               </div>
-            </Card>
-          </Link>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                {role.features.map((feature) =>(
+                  <li key={feature} className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-primary" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+            <div className="p-6 pt-4">
+              <Link href={role.href} className="w-full">
+                <Button className="w-full">
+                  {role.buttonText}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </Card>
         ))}
       </div>
     </main>
   );
 }
+
+    
