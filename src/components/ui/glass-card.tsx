@@ -9,8 +9,7 @@ const GlassCard = React.forwardRef<
   <Card
     ref={ref}
     className={cn(
-      "rounded-2xl border border-white/30 bg-white/20 shadow-lg backdrop-blur-xl transition-all duration-300 hover:border-white/40 hover:bg-white/30",
-      "dark:border-white/10 dark:bg-black/10 dark:hover:border-white/20 dark:hover:bg-black/20",
+      "rounded-2xl border border-border bg-background/80 shadow-lg backdrop-blur-xl transition-all duration-300 hover:border-border/80 hover:bg-background/90",
       className
     )}
     {...props}

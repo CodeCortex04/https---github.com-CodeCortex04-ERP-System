@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookUser, GraduationCap, Shield, UserSquare, Home as HomeIcon } from "lucide-react";
-import { GlassCard, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/glass-card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const roles = [
   {
@@ -37,32 +37,34 @@ const roles = [
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8">
+    <main className="flex min-h-screen flex-col items-center justify-center p-8 bg-background">
       <div className="text-center mb-12">
-        <h1 className="font-headline text-5xl md:text-7xl font-bold text-primary drop-shadow-md">
+        <h1 className="text-5xl md:text-7xl font-bold text-foreground">
           CodeCortex ERP
         </h1>
-        <p className="text-primary/80 mt-4 text-lg md:text-xl max-w-2xl">
+        <p className="text-muted-foreground mt-4 text-lg md:text-xl max-w-2xl">
           A unified platform for seamless educational management. Select your portal to begin.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
         {roles.map((role) => (
           <Link href={role.href} key={role.name} className="group">
-            <GlassCard className="h-full flex flex-col">
+            <Card className="h-full flex flex-col transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
               <CardHeader>
                 <div className="flex items-start gap-4">
-                  {role.icon}
-                  <CardTitle className="font-headline text-2xl text-primary mt-1">{role.name}</CardTitle>
+                  <div className="p-3 bg-secondary rounded-lg">
+                    {role.icon}
+                  </div>
+                  <CardTitle className="text-2xl text-foreground mt-1">{role.name}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="flex-grow">
-                <CardDescription className="text-base text-primary/70">{role.description}</CardDescription>
+                <CardDescription className="text-base text-muted-foreground">{role.description}</CardDescription>
               </CardContent>
               <div className="flex justify-end p-6 pt-0">
-                  <ArrowRight className="h-6 w-6 text-primary/50 group-hover:text-primary transition-colors duration-300" />
+                  <ArrowRight className="h-6 w-6 text-muted-foreground group-hover:text-foreground transition-colors duration-300" />
               </div>
-            </GlassCard>
+            </Card>
           </Link>
         ))}
       </div>

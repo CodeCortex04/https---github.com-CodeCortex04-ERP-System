@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Rubik', 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+        sans: ["var(--font-sans)", "Segoe UI", 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
         headline: ['Rubik', 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
         code: ['monospace'],
       },
