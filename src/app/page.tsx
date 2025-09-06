@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookUser, GraduationCap, Shield, UserSquare, Home as HomeIcon, CheckCircle } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { GlassCard, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
 
 const roles = [
@@ -79,7 +79,8 @@ const roles = [
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center p-8 bg-background">
-      <div className="text-center mb-12">
+       <div className="absolute top-0 left-0 w-full h-full bg-grid-slate-200/[0.05] [mask-image:linear-gradient(to_bottom,white_10%,transparent__90%)]"></div>
+      <div className="text-center mb-12 z-10">
         <h1 className="text-5xl md:text-7xl font-bold text-foreground">
           CodeCortex ERP
         </h1>
@@ -87,9 +88,9 @@ export default function Home() {
           A unified platform for seamless educational management. Select your portal to begin.
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl z-10">
         {roles.map((role) => (
-          <Card key={role.name} className="flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <GlassCard key={role.name} className="flex flex-col">
             <CardHeader>
               <div className="flex items-center gap-4">
                 <div className="p-3 bg-primary/10 rounded-lg">
@@ -119,7 +120,7 @@ export default function Home() {
                 </Button>
               </Link>
             </div>
-          </Card>
+          </GlassCard>
         ))}
       </div>
     </main>

@@ -81,14 +81,6 @@ export default function DashboardLayout({
 }: DashboardLayoutProps) {
   const pathname = usePathname();
 
-  const getInitials = (name: string) => {
-    const names = name.split(' ');
-    if (names.length > 1) {
-      return `${names[0][0]}${names[names.length - 1][0]}`;
-    }
-    return names[0][0];
-  };
-
   return (
     <SidebarProvider>
       <Sidebar>
@@ -106,7 +98,7 @@ export default function DashboardLayout({
           <SidebarMenu>
             {navItems.map((item) => (
               <SidebarMenuItem key={item.label}>
-                <Link href={item.href} legacyBehavior passHref>
+                <Link href={item.href} passHref>
                   <SidebarMenuButton isActive={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))}>
                     {item.icon}
                     <span>{item.label}</span>
