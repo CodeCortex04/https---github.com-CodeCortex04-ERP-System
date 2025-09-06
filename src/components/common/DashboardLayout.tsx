@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { ReactNode } from 'react';
@@ -25,7 +26,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ChevronsLeft, Home } from 'lucide-react';
+import { ChevronsLeft, Home, UserCircle2 } from 'lucide-react';
 
 const CodeCortexLogo = () => (
     <svg
@@ -41,7 +42,7 @@ const CodeCortexLogo = () => (
         c-0.2,1.9,0.2,3.9,1,5.6c0.8,1.7,2.1,3.2,3.7,4.3c1.6,1.1,3.5,1.8,5.5,1.9c2,0.1,4-0.3,5.8-1.1c1.8-0.8,3.3-2.1,4.5-3.7
         c1.2-1.6,1.9-3.5,2.1-5.5c0.2-2-0.2-4-1-5.8C25.5,16.5,24.7,15.4,23.6,14.6z M16.9,28.8c-0.9,0-1.8-0.2-2.6-0.7
         c-0.8-0.5-1.5-1.2-2-2c-0.5-0.8-0.8-1.8-0.8-2.7s0.3-1.9,0.8-2.7c0.5-0.8,1.2-1.5,2-2c0.8-0.5,1.7-0.7,2.6-0.7s1.8,0.2,2.6,0.7
-        c0.8,0.5,1.5,1.2,2,2c0.5,0.8,0.8,1.8,0.8,2.7s-0.3,1.9-0.8,2.7c-0.5,0.8-1.2,1.5-2,2C18.7,28.5,17.8,28.8,16.9,28.8z"
+        c0.8,0.5,1.5,1.2,2,2c0.5,0.8,0.8,1.8,0.8,2.7s-0.3,1.9-0.8,2.7c-0.5-0.8-1.2,1.5-2,2C18.7,28.5,17.8,28.8,16.9,28.8z"
         fill="currentColor"
       />
       <text x="35" y="27" fontFamily="Rubik, sans-serif" fontSize="16" fontWeight="500" fill="currentColor">
@@ -130,7 +131,9 @@ export default function DashboardLayout({
               <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                 <Avatar className="h-9 w-9">
                   <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
+                  <AvatarFallback>
+                    <UserCircle2 className="h-9 w-9 text-muted-foreground" />
+                  </AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>

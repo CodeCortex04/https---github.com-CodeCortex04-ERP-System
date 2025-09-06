@@ -1,5 +1,6 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CalendarDays, ClipboardList, FileSignature, TrendingUp, Clock, Users, UserCog, Mail } from 'lucide-react';
+import { CalendarDays, ClipboardList, FileSignature, TrendingUp, Clock, Users, UserCog, Mail, UserCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
@@ -21,7 +22,7 @@ const features = [
 const user = {
   name: 'Dr. Anjali Verma',
   email: 'a.verma@codecortex.edu',
-  avatar: 'https://i.pravatar.cc/150?u=faculty',
+  avatar: '',
   role: 'Faculty',
   department: 'Computer Science'
 };
@@ -38,7 +39,9 @@ export default function FacultyDashboardPage() {
           <CardContent className="p-4 flex items-center gap-4">
             <Avatar className="h-16 w-16">
               <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback>{user.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+              <AvatarFallback>
+                <UserCircle2 className="h-16 w-16 text-muted-foreground" />
+              </AvatarFallback>
             </Avatar>
             <div className="space-y-1">
               <p className="text-lg font-semibold">{user.name}</p>

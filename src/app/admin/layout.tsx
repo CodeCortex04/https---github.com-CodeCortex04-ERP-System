@@ -1,3 +1,4 @@
+
 import type { ReactNode } from 'react';
 import { Users, CircleDollarSign, BarChart2, FileCheck, FileText, LayoutDashboard } from 'lucide-react';
 import DashboardLayout from '@/components/common/DashboardLayout';
@@ -14,7 +15,7 @@ const navItems = [
 const user = {
   name: 'Prakash Sharma',
   email: 'p.sharma@codecortex.edu',
-  avatar: 'https://i.pravatar.cc/150?u=admin',
+  avatar: '',
 };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {

@@ -1,3 +1,4 @@
+
 import type { ReactNode } from 'react';
 import { LayoutDashboard, TrendingUp, CalendarCheck, Wallet, MessageCircle, BookOpen } from 'lucide-react';
 import DashboardLayout from '@/components/common/DashboardLayout';
@@ -14,7 +15,7 @@ const navItems = [
 const user = {
   name: 'Suresh Sharma',
   email: 's.sharma@email.com',
-  avatar: 'https://i.pravatar.cc/150?u=parent',
+  avatar: '',
 };
 
 export default function ParentLayout({ children }: { children: ReactNode }) {

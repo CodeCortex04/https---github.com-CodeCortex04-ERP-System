@@ -1,3 +1,4 @@
+
 import type { ReactNode } from 'react';
 import { LayoutDashboard, CalendarDays, ClipboardList, FileSignature, TrendingUp, Clock } from 'lucide-react';
 import DashboardLayout from '@/components/common/DashboardLayout';
@@ -14,7 +15,7 @@ const navItems = [
 const user = {
   name: 'Dr. Anjali Verma',
   email: 'a.verma@codecortex.edu',
-  avatar: 'https://i.pravatar.cc/150?u=faculty',
+  avatar: '',
 };
 
 export default function FacultyLayout({ children }: { children: ReactNode }) {

@@ -1,3 +1,4 @@
+
 import type { ReactNode } from 'react';
 import { Home, CircleDollarSign, BadgeCheck, Users, AreaChart, LayoutDashboard } from 'lucide-react';
 import DashboardLayout from '@/components/common/DashboardLayout';
@@ -14,7 +15,7 @@ const navItems = [
 const user = {
   name: 'Rajesh Singh',
   email: 'r.singh@codecortex.edu',
-  avatar: 'https://i.pravatar.cc/150?u=warden',
+  avatar: '',
 };
 
 export default function WardenLayout({ children }: { children: ReactNode }) {

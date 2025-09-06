@@ -1,3 +1,4 @@
+
 import type { ReactNode } from 'react';
 import { LayoutDashboard, Calendar, CheckCircle2, Wallet, ClipboardEdit, FileUp } from 'lucide-react';
 import DashboardLayout from '@/components/common/DashboardLayout';
@@ -14,7 +15,7 @@ const navItems = [
 const user = {
   name: 'Rohan Sharma',
   email: 'rohan.s@codecortex.edu',
-  avatar: 'https://i.pravatar.cc/150?u=student',
+  avatar: '',
 };
 
 export default function StudentLayout({ children }: { children: ReactNode }) {
