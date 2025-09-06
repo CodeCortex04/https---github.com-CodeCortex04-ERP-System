@@ -1,47 +1,37 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { TrendingUp, CalendarCheck, CircleDollarSign, MessageSquare, BookOpen } from 'lucide-react';
+import Link from 'next/link';
 
-const child = {
-  name: 'Alex Johnson',
-  grade: '10th Grade',
-  attendance: '95%',
-};
-
-const recentGrades = [
-    { course: 'Calculus II', grade: 'A', date: '2024-10-18' },
-    { course: 'World History', grade: 'B+', date: '2024-10-15' },
-]
+const features = [
+    { title: "Academic Progress", icon: <TrendingUp className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Attendance Monitoring", icon: <CalendarCheck className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Fee Status", icon: <CircleDollarSign className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Communication", icon: <MessageSquare className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Results Overview", icon: <BookOpen className="h-8 w-8 text-primary" />, href: "#" },
+];
 
 export default function ParentDashboardPage() {
   return (
     <div className="space-y-6">
-      <h2 className="text-3xl font-bold tracking-tight">Child&apos;s Dashboard</h2>
-      <Card>
-        <CardHeader>
-          <CardTitle>{child.name}</CardTitle>
-          <CardDescription>{child.grade}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-center space-x-4">
-            <p>Overall Attendance: <Badge>{child.attendance}</Badge></p>
-          </div>
-        </CardContent>
-      </Card>
-      <Card>
-          <CardHeader>
-              <CardTitle>Recent Grades</CardTitle>
-          </CardHeader>
-          <CardContent>
-              <ul className="space-y-2">
-                  {recentGrades.map(g => (
-                      <li key={g.course} className="flex justify-between items-center text-sm">
-                          <span>{g.course}</span>
-                          <Badge variant={g.grade.startsWith('A') ? 'default' : 'secondary'}>{g.grade}</Badge>
-                      </li>
-                  ))}
-              </ul>
-          </CardContent>
-      </Card>
+      <h2 className="text-3xl font-bold tracking-tight">Parent Dashboard</h2>
+      <p className="text-muted-foreground">Monitor your child's academic progress and activities.</p>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+           <Link href={feature.href} key={feature.title}>
+            <Card className="flex h-full flex-col justify-between transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+                <div className="p-3 bg-primary/10 rounded-lg">
+                  {feature.icon}
+                </div>
+                <CardTitle className="text-lg font-medium">{feature.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">Check your child's {feature.title.toLowerCase()}.</p>
+              </CardContent>
+            </Card>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

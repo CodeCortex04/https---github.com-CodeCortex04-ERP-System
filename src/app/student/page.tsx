@@ -1,54 +1,36 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Calendar, CheckCircle2, Wallet, ClipboardEdit, FileUp } from 'lucide-react';
+import Link from 'next/link';
 
-const courseProgress = [
-  { name: 'Introduction to Computer Science', progress: 80 },
-  { name: 'Data Structures & Algorithms', progress: 65 },
-  { name: 'Calculus II', progress: 92 },
+const features = [
+    { title: "Academic Calendar", icon: <Calendar className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Attendance Tracking", icon: <CheckCircle2 className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Fee Payment", icon: <Wallet className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Exam Forms", icon: <ClipboardEdit className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Document Submission", icon: <FileUp className="h-8 w-8 text-primary" />, href: "#" },
 ];
-
-const upcomingAssignments = [
-    { title: 'AI Project Phase 1', dueDate: '2024-10-25', course: 'Artificial Intelligence' },
-    { title: 'History Essay', dueDate: '2024-10-28', course: 'World History' },
-]
 
 export default function StudentDashboardPage() {
   return (
     <div className="space-y-6">
-      <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
-      <div className="grid gap-6 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Course Progress</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {courseProgress.map((course) => (
-              <div key={course.name}>
-                <div className="flex justify-between mb-1">
-                  <span className="text-sm font-medium">{course.name}</span>
-                  <span className="text-sm text-muted-foreground">{course.progress}%</span>
+      <h2 className="text-3xl font-bold tracking-tight">Student Dashboard</h2>
+      <p className="text-muted-foreground">Academic progress and hostel management.</p>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+           <Link href={feature.href} key={feature.title}>
+            <Card className="flex h-full flex-col justify-between transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+                <div className="p-3 bg-primary/10 rounded-lg">
+                  {feature.icon}
                 </div>
-                <Progress value={course.progress} />
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Upcoming Assignments</CardTitle>
-            <CardDescription>Don&apos;t miss your deadlines!</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-3">
-                {upcomingAssignments.map((assign) => (
-                    <li key={assign.title} className="text-sm">
-                        <p className="font-semibold">{assign.title}</p>
-                        <p className="text-xs text-muted-foreground">{assign.course} - Due: {assign.dueDate}</p>
-                    </li>
-                ))}
-            </ul>
-          </CardContent>
-        </Card>
+                <CardTitle className="text-lg font-medium">{feature.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">View and manage your {feature.title.toLowerCase()}.</p>
+              </CardContent>
+            </Card>
+          </Link>
+        ))}
       </div>
     </div>
   );

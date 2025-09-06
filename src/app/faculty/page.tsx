@@ -1,61 +1,36 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { CalendarDays, ClipboardList, FileSignature, TrendingUp, Clock } from 'lucide-react';
+import Link from 'next/link';
 
-const courses = [
-  { id: 'CS101', name: 'Introduction to Computer Science', students: 35 },
-  { id: 'DS303', name: 'Data Structures & Algorithms', students: 28 },
-  { id: 'AI404', name: 'Artificial Intelligence', students: 22 },
+const features = [
+    { title: "Class Scheduling", icon: <CalendarDays className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Attendance Management", icon: <ClipboardList className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Result Entry", icon: <FileSignature className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Student Progress", icon: <TrendingUp className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Teaching Hours", icon: <Clock className="h-8 w-8 text-primary" />, href: "#" },
 ];
-
-const announcements = [
-    { id: 1, title: "Mid-term exam schedule", date: "2024-10-15" },
-    { id: 2, title: "Project submissions deadline extended", date: "2024-10-20" },
-]
 
 export default function FacultyDashboardPage() {
   return (
     <div className="space-y-6">
-      <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
-      <div className="grid gap-6 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>My Courses</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Course ID</TableHead>
-                  <TableHead>Course Name</TableHead>
-                  <TableHead className="text-right">Students</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {courses.map((course) => (
-                  <TableRow key={course.id}>
-                    <TableCell className="font-medium">{course.id}</TableCell>
-                    <TableCell>{course.name}</TableCell>
-                    <TableCell className="text-right">{course.students}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Announcements</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-2">
-                {announcements.map((ann) => (
-                    <li key={ann.id} className="text-sm text-muted-foreground">
-                        <span className="font-semibold text-foreground">{ann.title}</span> - {ann.date}
-                    </li>
-                ))}
-            </ul>
-          </CardContent>
-        </Card>
+      <h2 className="text-3xl font-bold tracking-tight">Faculty Dashboard</h2>
+      <p className="text-muted-foreground">Teaching and student guidance management.</p>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+          <Link href={feature.href} key={feature.title}>
+            <Card className="flex h-full flex-col justify-between transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+                <div className="p-3 bg-primary/10 rounded-lg">
+                  {feature.icon}
+                </div>
+                <CardTitle className="text-lg font-medium">{feature.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">Access {feature.title.toLowerCase()} tools.</p>
+              </CardContent>
+            </Card>
+          </Link>
+        ))}
       </div>
     </div>
   );
