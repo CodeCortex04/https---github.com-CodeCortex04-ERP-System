@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpRight, CircleDollarSign, Users, Receipt } from "lucide-react";
+import { ArrowUpRight, CircleDollarSign, Users, Receipt, PlusCircle } from "lucide-react";
 import Link from "next/link";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
@@ -33,6 +33,13 @@ const recentTransactions = [
   { id: 'TXN002', studentName: 'Priya Patel', amount: '₹25,000', status: 'Pending', date: '2023-05-14' },
   { id: 'TXN003', studentName: 'Amit Singh', amount: '₹50,000', status: 'Paid', date: '2023-05-12' },
   { id: 'TXN004', studentName: 'Sunita Gupta', amount: '₹15,000', status: 'Overdue', date: '2023-05-10' },
+];
+
+const feeStructure = [
+    { year: '1st Year', tuition: '₹1,50,000', hostel: '₹80,000', other: '₹15,000', total: '₹2,45,000' },
+    { year: '2nd Year', tuition: '₹1,50,000', hostel: '₹80,000', other: '₹12,000', total: '₹2,42,000' },
+    { year: '3rd Year', tuition: '₹1,50,000', hostel: '₹80,000', other: '₹12,000', total: '₹2,42,000' },
+    { year: '4th Year', tuition: '₹1,50,000', hostel: '₹80,000', other: '₹10,000', total: '₹2,40,000' },
 ];
 
 export default function FeesPage() {
@@ -149,6 +156,43 @@ export default function FeesPage() {
           </CardContent>
         </Card>
       </div>
+
+       <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+                <CardTitle>Fee Structure</CardTitle>
+                <CardDescription>Annual fee structure by academic year.</CardDescription>
+            </div>
+            <Button size="sm">
+                <PlusCircle className="h-4 w-4 mr-2"/>
+                Modify Structure
+            </Button>
+        </CardHeader>
+        <CardContent>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Academic Year</TableHead>
+                        <TableHead>Tuition Fee</TableHead>
+                        <TableHead>Hostel Fee</TableHead>
+                        <TableHead>Other Charges</TableHead>
+                        <TableHead className="text-right">Total</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {feeStructure.map(item => (
+                        <TableRow key={item.year}>
+                            <TableCell className="font-medium">{item.year}</TableCell>
+                            <TableCell>{item.tuition}</TableCell>
+                            <TableCell>{item.hostel}</TableCell>
+                            <TableCell>{item.other}</TableCell>
+                            <TableCell className="text-right font-bold">{item.total}</TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+        </CardContent>
+       </Card>
     </div>
   )
 }

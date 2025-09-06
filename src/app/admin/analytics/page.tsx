@@ -1,8 +1,9 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart";
-import { Bar, BarChart, CartesianGrid, XAxis, Pie, PieChart, Cell } from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, Pie, PieChart, Cell, Line, LineChart, YAxis, Legend } from "recharts";
 import { TrendingUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const attendanceData = [
   { department: "CS", attendance: 92 },
@@ -35,6 +36,21 @@ const performanceChartConfig = {
     C: { label: "Grade C", color: "hsl(var(--chart-3))" },
     D: { label: "Grade D", color: "hsl(var(--chart-4))" },
 } satisfies ChartConfig
+
+const trendsData = [
+  { year: "2019", "Pass %": 82 },
+  { year: "2020", "Pass %": 85 },
+  { year: "2021", "Pass %": 88 },
+  { year: "2022", "Pass %": 87 },
+  { year: "2023", "Pass %": 91 },
+];
+
+const trendsChartConfig = {
+  "Pass %": {
+    label: "Pass Percentage",
+    color: "hsl(var(--chart-1))",
+  },
+} satisfies ChartConfig;
 
 export default function AnalyticsPage() {
   return (
@@ -96,10 +112,44 @@ export default function AnalyticsPage() {
             </Button>
           </CardHeader>
           <CardContent>
-            {/* Placeholder for a more complex line chart */}
-            <div className="h-[300px] w-full flex items-center justify-center bg-secondary rounded-md">
-                <p className="text-muted-foreground">Line chart data for performance trends coming soon.</p>
-            </div>
+            <ChartContainer config={trendsChartConfig} className="h-[300px] w-full">
+                <LineChart
+                    accessibilityLayer
+                    data={trendsData}
+                    margin={{
+                        top: 5,
+                        right: 20,
+                        left: 10,
+                        bottom: 5,
+                    }}
+                >
+                    <CartesianGrid vertical={false} />
+                    <XAxis
+                        dataKey="year"
+                        tickLine={false}
+                        axisLine={false}
+                        tickMargin={8}
+                    />
+                    <YAxis
+                        tickLine={false}
+                        axisLine={false}
+                        tickMargin={8}
+                        tickFormatter={(value) => `${value}%`}
+                    />
+                    <ChartTooltip
+                        cursor={false}
+                        content={<ChartTooltipContent indicator="line" />}
+                    />
+                    <Legend />
+                    <Line
+                        dataKey="Pass %"
+                        type="monotone"
+                        stroke="var(--color-Pass %)"
+                        strokeWidth={2}
+                        dot={false}
+                    />
+                </LineChart>
+            </ChartContainer>
           </CardContent>
         </Card>
     </div>
