@@ -1,89 +1,60 @@
-import { GlassCard, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/glass-card";
-import { BarChart2, CalendarCheck, Wallet, MessageSquare } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import Image from "next/image";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
-} from "@/components/ui/chart"
-import { Bar, BarChart, XAxis, YAxis } from "recharts"
-
-const chartData = [
-  { month: "Jan", grade: 85 }, { month: "Feb", grade: 88 }, { month: "Mar", grade: 92 },
-  { month: "Apr", grade: 90 }, { month: "May", grade: 95 }, { month: "Jun", grade: 91 },
-];
-
-const chartConfig = {
-  grade: { label: "Grade (%)", color: "hsl(var(--primary))" },
-};
-
-const announcements = [
-    { from: "Mr. Smith (Math)", message: "Parent-teacher meetings are scheduled for next week." },
-    { from: "Admin Office", message: "Term fee payment is due by the 30th." },
-]
-
-export default function ParentDashboard() {
-  return (
-    <div className="space-y-8">
-      <GlassCard>
-        <div className="flex flex-col md:flex-row items-center gap-6 p-6">
-          <Avatar className="h-24 w-24 border-4 border-white/50">
-            <AvatarImage data-ai-hint="student" src="https://picsum.photos/200" alt="Student avatar" />
-            <AvatarFallback>JD</AvatarFallback>
-          </Avatar>
-          <div>
-            <h2 className="text-3xl font-bold text-primary font-headline">John Doe</h2>
-            <p className="text-primary/70">Grade 10, Section B</p>
-          </div>
-          <div className="ml-auto grid grid-cols-2 gap-4 text-center">
-            <div>
-              <p className="text-2xl font-bold text-primary">95%</p>
-              <p className="text-sm text-muted-foreground">Attendance</p>
-            </div>
-             <div>
-              <p className="text-2xl font-bold text-primary">A+</p>
-              <p className="text-sm text-muted-foreground">Avg. Grade</p>
-            </div>
-          </div>
-        </div>
-      </GlassCard>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <GlassCard className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="font-headline text-primary">Academic Performance</CardTitle>
-            <CardDescription>Monthly grade percentage</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ChartContainer config={chartConfig} className="h-[250px] w-full">
-              <BarChart accessibilityLayer data={chartData}>
-                 <XAxis dataKey="month" tickLine={false} axisLine={false} />
-                 <YAxis tickLine={false} axisLine={false} />
-                 <ChartTooltip content={<ChartTooltipContent />} />
-                 <Bar dataKey="grade" fill="var(--color-grade)" radius={4} />
-              </BarChart>
-            </ChartContainer>
-          </CardContent>
-        </GlassCard>
-        <GlassCard>
-          <CardHeader>
-            <CardTitle className="font-headline text-primary">Communication Hub</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-             {announcements.map(item => (
-                <div key={item.from} className="p-3 rounded-lg bg-background/50">
-                    <p className="font-semibold text-sm text-primary">{item.from}</p>
-                    <p className="text-sm text-muted-foreground">{item.message}</p>
-                </div>
-             ))}
-             <Button className="w-full">View All Messages</Button>
-          </CardContent>
-        </GlassCard>
-      </div>
-    </div>
-  );
+{
+  "name": "nextn",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack -p 9002",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^4.1.3",
+    "@radix-ui/react-accordion": "^1.2.3",
+    "@radix-ui/react-alert-dialog": "^1.1.6",
+    "@radix-ui/react-avatar": "^1.1.3",
+    "@radix-ui/react-checkbox": "^1.1.4",
+    "@radix-ui/react-collapsible": "^1.1.11",
+    "@radix-ui/react-dialog": "^1.1.6",
+    "@radix-ui/react-dropdown-menu": "^2.1.6",
+    "@radix-ui/react-label": "^2.1.2",
+    "@radix-ui/react-menubar": "^1.1.6",
+    "@radix-ui/react-popover": "^1.1.6",
+    "@radix-ui/react-progress": "^1.1.2",
+    "@radix-ui/react-radio-group": "^1.2.3",
+    "@radix-ui/react-scroll-area": "^1.2.3",
+    "@radix-ui/react-select": "^2.1.6",
+    "@radix-ui/react-separator": "^1.1.2",
+    "@radix-ui/react-slider": "^1.2.3",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-switch": "^1.1.3",
+    "@radix-ui/react-tabs": "^1.1.3",
+    "@radix-ui/react-toast": "^1.2.6",
+    "@radix-ui/react-tooltip": "^1.1.8",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^3.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "firebase": "^11.9.1",
+    "lucide-react": "^0.475.0",
+    "next": "15.3.3",
+    "patch-package": "^8.0.0",
+    "react": "^18.3.1",
+    "react-day-picker": "^8.10.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.54.2",
+    "recharts": "^2.15.1",
+    "tailwind-merge": "^3.0.1",
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
 }

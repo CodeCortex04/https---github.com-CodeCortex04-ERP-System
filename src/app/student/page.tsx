@@ -1,83 +1,60 @@
-import { GlassCard, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/glass-card";
-import { GraduationCap, BarChart2, BookCheck, Clock } from "lucide-react";
-
-const stats = [
-  { title: "Overall GPA", value: "3.8", icon: <GraduationCap className="h-6 w-6 text-accent" /> },
-  { title: "Attendance", value: "95%", icon: <BarChart2 className="h-6 w-6 text-accent" /> },
-  { title: "Courses Enrolled", value: "5", icon: <BookCheck className="h-6 w-6 text-accent" /> },
-  { title: "Upcoming Deadline", value: "2 Days", icon: <Clock className="h-6 w-6 text-accent" /> },
-];
-
-const schedule = [
-  { time: "09:00 AM", course: "Intro to AI", location: "Hall A" },
-  { time: "11:00 AM", course: "Data Structures", location: "Lab 3" },
-  { time: "02:00 PM", course: "Web Development", location: "Hall B" },
-];
-
-const assignments = [
-  { title: "AI Project Proposal", course: "Intro to AI", due: "Oct 28" },
-  { title: "API Integration Task", course: "Web Development", due: "Nov 2" },
-];
-
-export default function StudentDashboard() {
-  return (
-    <div className="space-y-8">
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {stats.map((stat) => (
-          <GlassCard key={stat.title}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-primary/80">{stat.title}</CardTitle>
-              {stat.icon}
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-primary">{stat.value}</div>
-            </CardContent>
-          </GlassCard>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <GlassCard className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="font-headline text-primary">Today's Schedule</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-4">
-              {schedule.map((item) => (
-                <li key={item.time} className="flex items-center space-x-4 rounded-lg bg-background/50 p-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-primary font-bold">
-                    {item.time.split(' ')[0]}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-primary">{item.course}</p>
-                    <p className="text-sm text-muted-foreground">{item.location}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </GlassCard>
-        <GlassCard>
-          <CardHeader>
-            <CardTitle className="font-headline text-primary">Upcoming Assignments</CardTitle>
-          </CardHeader>
-          <CardContent>
-             <ul className="space-y-4">
-              {assignments.map((item) => (
-                <li key={item.title} className="flex items-center space-x-4">
-                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-white">
-                      <BookCheck className="h-5 w-5" />
-                   </div>
-                  <div>
-                    <p className="font-semibold text-primary">{item.title}</p>
-                    <p className="text-sm text-muted-foreground">{item.course} - Due: {item.due}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </GlassCard>
-      </div>
-    </div>
-  );
+{
+  "name": "nextn",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack -p 9002",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^4.1.3",
+    "@radix-ui/react-accordion": "^1.2.3",
+    "@radix-ui/react-alert-dialog": "^1.1.6",
+    "@radix-ui/react-avatar": "^1.1.3",
+    "@radix-ui/react-checkbox": "^1.1.4",
+    "@radix-ui/react-collapsible": "^1.1.11",
+    "@radix-ui/react-dialog": "^1.1.6",
+    "@radix-ui/react-dropdown-menu": "^2.1.6",
+    "@radix-ui/react-label": "^2.1.2",
+    "@radix-ui/react-menubar": "^1.1.6",
+    "@radix-ui/react-popover": "^1.1.6",
+    "@radix-ui/react-progress": "^1.1.2",
+    "@radix-ui/react-radio-group": "^1.2.3",
+    "@radix-ui/react-scroll-area": "^1.2.3",
+    "@radix-ui/react-select": "^2.1.6",
+    "@radix-ui/react-separator": "^1.1.2",
+    "@radix-ui/react-slider": "^1.2.3",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-switch": "^1.1.3",
+    "@radix-ui/react-tabs": "^1.1.3",
+    "@radix-ui/react-toast": "^1.2.6",
+    "@radix-ui/react-tooltip": "^1.1.8",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^3.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "firebase": "^11.9.1",
+    "lucide-react": "^0.475.0",
+    "next": "15.3.3",
+    "patch-package": "^8.0.0",
+    "react": "^18.3.1",
+    "react-day-picker": "^8.10.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.54.2",
+    "recharts": "^2.15.1",
+    "tailwind-merge": "^3.0.1",
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
 }

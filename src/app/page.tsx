@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookUser, GraduationCap, Home as HomeIcon, Shield, UserSquare } from "lucide-react";
+import { ArrowRight, BookUser, GraduationCap, Shield, UserSquare, Home as HomeIcon } from "lucide-react";
 import { GlassCard, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/glass-card";
 
 const roles = [
@@ -7,31 +7,31 @@ const roles = [
     name: "Administrator",
     description: "Full system oversight and user management.",
     icon: <Shield className="h-12 w-12 text-primary" />,
-    href: "/admin",
+    href: "#",
   },
   {
     name: "Faculty",
     description: "Manage classes, track student progress.",
     icon: <BookUser className="h-12 w-12 text-primary" />,
-    href: "/faculty",
+    href: "#",
   },
   {
     name: "Student",
     description: "Access courses, grades, and schedules.",
     icon: <GraduationCap className="h-12 w-12 text-primary" />,
-    href: "/student",
+    href: "#",
   },
   {
     name: "Parent",
     description: "Monitor academic progress and communicate.",
     icon: <UserSquare className="h-12 w-12 text-primary" />,
-    href: "/parent",
+    href: "#",
   },
   {
     name: "Warden",
     description: "Oversee hostel management and residents.",
     icon: <HomeIcon className="h-12 w-12 text-primary" />,
-    href: "/warden",
+    href: "#",
   },
 ];
 
@@ -48,7 +48,7 @@ export default function Home() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
         {roles.map((role) => (
-          <Link href={role.href} key={role.name} className="group">
+          <div key={role.name} className="group">
             <GlassCard className="h-full flex flex-col">
               <CardHeader>
                 <div className="flex items-start gap-4">
@@ -63,7 +63,7 @@ export default function Home() {
                   <ArrowRight className="h-6 w-6 text-primary/50 group-hover:text-primary transition-colors duration-300" />
               </div>
             </GlassCard>
-          </Link>
+          </div>
         ))}
       </div>
     </main>
