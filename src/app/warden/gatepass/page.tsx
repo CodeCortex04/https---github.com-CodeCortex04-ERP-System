@@ -6,10 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { Check, X } from "lucide-react";
 
 const gatePasses = [
-  { id: 'GP001', studentName: 'Alex Johnson', reason: 'Weekend at home', requested: '2023-05-12', status: 'Pending' },
-  { id: 'GP002', studentName: 'Maria Garcia', reason: 'Medical appointment', requested: '2023-05-11', status: 'Approved' },
-  { id: 'GP003', studentName: 'James Smith', reason: 'Family function', requested: '2023-05-10', status: 'Rejected' },
-  { id: 'GP004', studentName: 'Patricia Brown', reason: 'Local guardian visit', requested: '2023-05-09', status: 'Pending' },
+  { id: 'GP001', studentName: 'Rohan Sharma', reason: 'Weekend at home', requested: '2023-05-12', status: 'Pending' },
+  { id: 'GP002', studentName: 'Priya Patel', reason: 'Medical appointment', requested: '2023-05-11', status: 'Approved' },
+  { id: 'GP003', studentName: 'Amit Singh', reason: 'Family function', requested: '2023-05-10', status: 'Rejected' },
+  { id: 'GP004', studentName: 'Sunita Gupta', reason: 'Local guardian visit', requested: '2023-05-09', status: 'Pending' },
 ];
 
 export default function GatePassPage() {

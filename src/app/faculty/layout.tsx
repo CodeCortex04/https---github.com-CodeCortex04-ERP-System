@@ -12,8 +12,8 @@ const navItems = [
 ];
 
 const user = {
-  name: 'Dr. Evelyn Reed',
-  email: 'e.reed@codecortex.edu',
+  name: 'Dr. Anjali Verma',
+  email: 'a.verma@codecortex.edu',
   avatar: 'https://i.pravatar.cc/150?u=faculty',
 };
 

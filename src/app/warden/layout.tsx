@@ -12,8 +12,8 @@ const navItems = [
 ];
 
 const user = {
-  name: 'Mr. David Chen',
-  email: 'd.chen@codecortex.edu',
+  name: 'Rajesh Singh',
+  email: 'r.singh@codecortex.edu',
   avatar: 'https://i.pravatar.cc/150?u=warden',
 };
 

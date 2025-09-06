@@ -10,16 +10,16 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { MoreHorizontal } from "lucide-react";
 
 const students = [
-  { id: 'S001', name: 'Alex Johnson', email: 'alex.j@codecortex.edu', department: 'Computer Science', year: '2nd', status: 'Active' },
-  { id: 'S002', name: 'Maria Garcia', email: 'maria.g@codecortex.edu', department: 'Mechanical Engineering', year: '4th', status: 'Active' },
-  { id: 'S003', name: 'James Smith', email: 'james.s@codecortex.edu', department: 'Civil Engineering', year: '1st', status: 'On Leave' },
-  { id: 'S004', name: 'Patricia Brown', email: 'patricia.b@codecortex.edu', department: 'Computer Science', year: '3rd', status: 'Active' },
+  { id: 'S001', name: 'Rohan Sharma', email: 'rohan.s@codecortex.edu', department: 'Computer Science', year: '2nd', status: 'Active' },
+  { id: 'S002', name: 'Priya Patel', email: 'priya.p@codecortex.edu', department: 'Mechanical Engineering', year: '4th', status: 'Active' },
+  { id: 'S003', name: 'Amit Singh', email: 'amit.s@codecortex.edu', department: 'Civil Engineering', year: '1st', status: 'On Leave' },
+  { id: 'S004', name: 'Sunita Gupta', email: 'sunita.g@codecortex.edu', department: 'Computer Science', year: '3rd', status: 'Active' },
 ];
 
 const faculty = [
-  { id: 'F001', name: 'Dr. Evelyn Reed', email: 'e.reed@codecortex.edu', department: 'Computer Science', role: 'Professor', status: 'Active' },
-  { id: 'F002', name: 'Dr. Michael Chen', email: 'm.chen@codecortex.edu', department: 'Mechanical Engineering', role: 'Asst. Professor', status: 'Active' },
-  { id: 'F003', name: 'Dr. Sarah Davis', email: 's.davis@codecortex.edu', department: 'Civil Engineering', role: 'Professor', status: 'On Sabbatical' },
+  { id: 'F001', name: 'Dr. Anjali Verma', email: 'a.verma@codecortex.edu', department: 'Computer Science', role: 'Professor', status: 'Active' },
+  { id: 'F002', name: 'Dr. Vikram Kumar', email: 'v.kumar@codecortex.edu', department: 'Mechanical Engineering', role: 'Asst. Professor', status: 'Active' },
+  { id: 'F003', name: 'Dr. Meena Reddy', email: 'm.reddy@codecortex.edu', department: 'Civil Engineering', role: 'Professor', status: 'On Sabbatical' },
 ];
 
 export default function ManagementPage() {

@@ -12,8 +12,8 @@ const navItems = [
 ];
 
 const user = {
-  name: 'Alex Johnson',
-  email: 'alex.j@codecortex.edu',
+  name: 'Rohan Sharma',
+  email: 'rohan.s@codecortex.edu',
   avatar: 'https://i.pravatar.cc/150?u=student',
 };
 

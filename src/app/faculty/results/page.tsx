@@ -7,10 +7,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Upload, Save } from "lucide-react";
 
 const students = [
-  { id: 'S001', name: 'Alex Johnson', marks: '85' },
-  { id: 'S004', name: 'Patricia Brown', marks: '92' },
-  { id: 'S005', name: 'Michael Miller', marks: '78' },
-  { id: 'S006', name: 'Linda Davis', marks: '' },
+  { id: 'S001', name: 'Rohan Sharma', marks: '85' },
+  { id: 'S004', name: 'Sunita Gupta', marks: '92' },
+  { id: 'S005', name: 'Vijay Kumar', marks: '78' },
+  { id: 'S006', name: 'Anita Desai', marks: '' },
 ];
 
 export default function ResultsPage() {

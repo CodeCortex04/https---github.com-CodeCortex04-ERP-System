@@ -3,18 +3,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpRight, FileDown, CircleDollarSign, Users, Receipt } from "lucide-react";
+import { ArrowUpRight, CircleDollarSign, Users, Receipt } from "lucide-react";
 import Link from "next/link";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
 const chartData = [
-  { month: "January", collected: 18600, pending: 8000 },
-  { month: "February", collected: 30500, pending: 5000 },
-  { month: "March", collected: 23700, pending: 12000 },
-  { month: "April", collected: 7300, pending: 19000 },
-  { month: "May", collected: 20900, pending: 13000 },
-  { month: "June", collected: 21400, pending: 11000 },
+  { month: "January", collected: 1860000, pending: 800000 },
+  { month: "February", collected: 3050000, pending: 500000 },
+  { month: "March", collected: 2370000, pending: 1200000 },
+  { month: "April", collected: 730000, pending: 1900000 },
+  { month: "May", collected: 2090000, pending: 1300000 },
+  { month: "June", collected: 2140000, pending: 1100000 },
 ]
 
 const chartConfig = {
@@ -29,23 +29,23 @@ const chartConfig = {
 } satisfies ChartConfig
 
 const recentTransactions = [
-  { id: 'TXN001', studentName: 'Alex Johnson', amount: '$500', status: 'Paid', date: '2023-05-15' },
-  { id: 'TXN002', studentName: 'Maria Garcia', amount: '$250', status: 'Pending', date: '2023-05-14' },
-  { id: 'TXN003', studentName: 'James Smith', amount: '$500', status: 'Paid', date: '2023-05-12' },
-  { id: 'TXN004', studentName: 'Patricia Brown', amount: '$150', status: 'Overdue', date: '2023-05-10' },
+  { id: 'TXN001', studentName: 'Rohan Sharma', amount: '₹50,000', status: 'Paid', date: '2023-05-15' },
+  { id: 'TXN002', studentName: 'Priya Patel', amount: '₹25,000', status: 'Pending', date: '2023-05-14' },
+  { id: 'TXN003', studentName: 'Amit Singh', amount: '₹50,000', status: 'Paid', date: '2023-05-12' },
+  { id: 'TXN004', studentName: 'Sunita Gupta', amount: '₹15,000', status: 'Overdue', date: '2023-05-10' },
 ];
 
 export default function FeesPage() {
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
             <CircleDollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$122,300</div>
+            <div className="text-2xl font-bold">₹1,22,30,000</div>
             <p className="text-xs text-muted-foreground">+20.1% from last month</p>
           </CardContent>
         </Card>
@@ -55,8 +55,8 @@ export default function FeesPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$68,000</div>
-            <p className="text-xs text-muted-foreground">+180.1% from last month</p>
+            <div className="text-2xl font-bold">₹68,00,000</div>
+            <p className="text-xs text-muted-foreground">+18.3% from last month</p>
           </CardContent>
         </Card>
         <Card>
@@ -65,7 +65,7 @@ export default function FeesPage() {
             <Receipt className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+12,234</div>
+            <div className="text-2xl font-bold">+1,234</div>
             <p className="text-xs text-muted-foreground">+19% from last month</p>
           </CardContent>
         </Card>
@@ -74,11 +74,11 @@ export default function FeesPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="col-span-4">
           <CardHeader>
-            <CardTitle>Fee Collection Overview</CardTitle>
+            <CardTitle>Fee Collection Overview (in Lakhs)</CardTitle>
           </CardHeader>
           <CardContent className="pl-2">
             <ChartContainer config={chartConfig} className="h-[300px] w-full">
-              <BarChart accessibilityLayer data={chartData}>
+              <BarChart accessibilityLayer data={chartData} margin={{ top: 20, right: 20, left: 20, bottom: 5 }}>
                 <CartesianGrid vertical={false} />
                 <XAxis
                   dataKey="month"
@@ -89,7 +89,9 @@ export default function FeesPage() {
                 />
                 <ChartTooltip
                   cursor={false}
-                  content={<ChartTooltipContent indicator="dot" />}
+                  content={<ChartTooltipContent 
+                    formatter={(value) => `₹${(Number(value) / 100000).toFixed(1)}L`} 
+                    indicator="dot" />}
                 />
                 <Bar dataKey="collected" fill="var(--color-collected)" radius={4} />
                 <Bar dataKey="pending" fill="var(--color-pending)" radius={4} />

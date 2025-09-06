@@ -11,16 +11,16 @@ const stats = [
 ];
 
 const features = [
-    { title: "Class Scheduling", icon: <CalendarDays className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Attendance Management", icon: <ClipboardList className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Result Entry", icon: <FileSignature className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Student Progress", icon: <TrendingUp className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Teaching Hours", icon: <Clock className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Class Scheduling", icon: <CalendarDays className="h-8 w-8 text-primary" />, href: "/faculty/schedule" },
+    { title: "Attendance Management", icon: <ClipboardList className="h-8 w-8 text-primary" />, href: "/faculty/attendance" },
+    { title: "Result Entry", icon: <FileSignature className="h-8 w-8 text-primary" />, href: "/faculty/results" },
+    { title: "Student Progress", icon: <TrendingUp className="h-8 w-8 text-primary" />, href: "/faculty/progress" },
+    { title: "Teaching Hours", icon: <Clock className="h-8 w-8 text-primary" />, href: "/faculty/hours" },
 ];
 
 const user = {
-  name: 'Dr. Evelyn Reed',
-  email: 'e.reed@codecortex.edu',
+  name: 'Dr. Anjali Verma',
+  email: 'a.verma@codecortex.edu',
   avatar: 'https://i.pravatar.cc/150?u=faculty',
   role: 'Faculty',
   department: 'Computer Science'

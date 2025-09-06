@@ -7,20 +7,20 @@ const stats = [
   { title: 'Total Occupancy', value: '85%', icon: <AreaChart className="h-6 w-6 text-muted-foreground" /> },
   { title: 'Rooms Available', value: '32', icon: <BedDouble className="h-6 w-6 text-muted-foreground" /> },
   { title: 'Pending Gate Passes', value: '8', icon: <BadgeCheck className="h-6 w-6 text-muted-foreground" /> },
-  { title: 'Fees Collected Today', value: '$1,200', icon: <CircleDollarSign className="h-6 w-6 text-muted-foreground" /> },
+  { title: 'Fees Collected Today', value: '₹1,20,000', icon: <CircleDollarSign className="h-6 w-6 text-muted-foreground" /> },
 ];
 
 const features = [
-    { title: "Hostel Management", icon: <Home className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Fee Collection", icon: <CircleDollarSign className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Gate Pass Approvals", icon: <BadgeCheck className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Student Information", icon: <Users className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Occupancy Reports", icon: <AreaChart className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Hostel Management", icon: <Home className="h-8 w-8 text-primary" />, href: "/warden/hostels" },
+    { title: "Fee Collection", icon: <CircleDollarSign className="h-8 w-8 text-primary" />, href: "/warden/fees" },
+    { title: "Gate Pass Approvals", icon: <BadgeCheck className="h-8 w-8 text-primary" />, href: "/warden/gatepass" },
+    { title: "Student Information", icon: <Users className="h-8 w-8 text-primary" />, href: "/warden/students" },
+    { title: "Occupancy Reports", icon: <AreaChart className="h-8 w-8 text-primary" />, href: "/warden/reports" },
 ];
 
 const user = {
-    name: 'Mr. David Chen',
-    email: 'd.chen@codecortex.edu',
+    name: 'Mr. Rajesh Singh',
+    email: 'r.singh@codecortex.edu',
     avatar: 'https://i.pravatar.cc/150?u=warden',
     role: 'Warden',
     hostel: 'Block C'

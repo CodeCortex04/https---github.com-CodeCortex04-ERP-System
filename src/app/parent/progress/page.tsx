@@ -3,17 +3,17 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const grades = [
-  { subject: 'Data Structures', grade: 'A', marks: '85/100', faculty: 'Dr. Evelyn Reed' },
-  { subject: 'Algorithms', grade: 'A-', marks: '92/100', faculty: 'Dr. Evelyn Reed' },
-  { subject: 'Database Systems', grade: 'B+', marks: '78/100', faculty: 'Dr. Michael Chen' },
-  { subject: 'Operating Systems', grade: 'A', marks: '88/100', faculty: 'Dr. Sarah Davis' },
+  { subject: 'Data Structures', grade: 'A', marks: '85/100', faculty: 'Dr. Anjali Verma' },
+  { subject: 'Algorithms', grade: 'A-', marks: '92/100', faculty: 'Dr. Anjali Verma' },
+  { subject: 'Database Systems', grade: 'B+', marks: '78/100', faculty: 'Dr. Vikram Kumar' },
+  { subject: 'Operating Systems', grade: 'A', marks: '88/100', faculty: 'Dr. Meena Reddy' },
 ];
 
 export default function AcademicProgressPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Alex's Academic Progress</CardTitle>
+        <CardTitle>Rohan's Academic Progress</CardTitle>
         <CardDescription>An overview of recent exam results and grades.</CardDescription>
       </CardHeader>
       <CardContent>

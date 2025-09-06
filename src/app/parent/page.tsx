@@ -6,24 +6,24 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 const stats = [
   { title: 'Child\'s Attendance', value: '92%', icon: <Percent className="h-6 w-6 text-muted-foreground" /> },
   { title: 'Latest Grade', value: 'A-', icon: <TrendingUp className="h-6 w-6 text-muted-foreground" /> },
-  { title: 'Outstanding Fees', value: '$250', icon: <CircleDollarSign className="h-6 w-6 text-muted-foreground" /> },
+  { title: 'Outstanding Fees', value: '₹25,000', icon: <CircleDollarSign className="h-6 w-6 text-muted-foreground" /> },
   { title: 'Unread Messages', value: '2', icon: <MessageSquare className="h-6 w-6 text-muted-foreground" /> },
 ];
 
 const features = [
-    { title: "Academic Progress", icon: <TrendingUp className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Attendance Monitoring", icon: <CalendarCheck className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Fee Status", icon: <CircleDollarSign className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Communication", icon: <MessageSquare className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Results Overview", icon: <BookOpen className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Academic Progress", icon: <TrendingUp className="h-8 w-8 text-primary" />, href: "/parent/progress" },
+    { title: "Attendance Monitoring", icon: <CalendarCheck className="h-8 w-8 text-primary" />, href: "/parent/attendance" },
+    { title: "Fee Status", icon: <CircleDollarSign className="h-8 w-8 text-primary" />, href: "/parent/fees" },
+    { title: "Communication", icon: <MessageSquare className="h-8 w-8 text-primary" />, href: "/parent/communication" },
+    { title: "Results Overview", icon: <BookOpen className="h-8 w-8 text-primary" />, href: "/parent/results" },
 ];
 
 const user = {
-    name: 'Sarah Johnson',
-    email: 's.johnson@email.com',
+    name: 'Suresh Sharma',
+    email: 's.sharma@email.com',
     avatar: 'https://i.pravatar.cc/150?u=parent',
     role: 'Parent',
-    studentName: 'Alex Johnson'
+    studentName: 'Rohan Sharma'
 };
 
 export default function ParentDashboardPage() {

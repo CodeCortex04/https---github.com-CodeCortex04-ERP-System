@@ -6,9 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const feeHistory = [
-  { invoice: 'INV001', date: '2023-01-15', amount: '$1200', status: 'Paid' },
-  { invoice: 'INV002', date: '2023-02-15', amount: '$1200', status: 'Paid' },
-  { invoice: 'INV003', date: '2023-03-15', amount: '$250', status: 'Due' },
+  { invoice: 'INV001', date: '2023-07-15', amount: '₹75,000', status: 'Paid' },
+  { invoice: 'INV002', date: '2024-01-15', amount: '₹75,000', status: 'Paid' },
+  { invoice: 'INV003', date: '2024-03-15', amount: '₹25,000', status: 'Due' },
 ];
 
 export default function FeePaymentPage() {
@@ -55,20 +55,20 @@ export default function FeePaymentPage() {
                 <CardContent className="space-y-4">
                    <div className="flex justify-between items-center">
                        <span>Tuition Fee</span>
-                       <span className="font-medium">$1200.00</span>
+                       <span className="font-medium">₹75,000.00</span>
                    </div>
                    <div className="flex justify-between items-center">
                        <span>Hostel Fee</span>
-                       <span className="font-medium">$800.00</span>
+                       <span className="font-medium">₹50,000.00</span>
                    </div>
                     <div className="flex justify-between items-center text-muted-foreground">
                        <span>Late Fee Penalty</span>
-                       <span className="font-medium">$50.00</span>
+                       <span className="font-medium">₹500.00</span>
                    </div>
                    <Separator/>
                    <div className="flex justify-between items-center text-lg font-bold">
                        <span>Total Due</span>
-                       <span>$2050.00</span>
+                       <span>₹1,25,500.00</span>
                    </div>
                 </CardContent>
                 <CardFooter>

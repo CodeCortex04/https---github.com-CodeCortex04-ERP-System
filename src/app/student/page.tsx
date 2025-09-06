@@ -6,21 +6,21 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 const stats = [
   { title: 'Overall Attendance', value: '92%', icon: <Percent className="h-6 w-6 text-muted-foreground" /> },
   { title: 'Upcoming Assignments', value: '3', icon: <ClipboardEdit className="h-6 w-6 text-muted-foreground" /> },
-  { title: 'Fees Due', value: '$250', icon: <Wallet className="h-6 w-6 text-muted-foreground" /> },
+  { title: 'Fees Due', value: '₹25,000', icon: <Wallet className="h-6 w-6 text-muted-foreground" /> },
   { title: 'Notifications', value: '5', icon: <Bell className="h-6 w-6 text-muted-foreground" /> },
 ];
 
 const features = [
-    { title: "Academic Calendar", icon: <Calendar className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Attendance Tracking", icon: <CheckCircle2 className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Fee Payment", icon: <Wallet className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Exam Forms", icon: <ClipboardEdit className="h-8 w-8 text-primary" />, href: "#" },
-    { title: "Document Submission", icon: <FileUp className="h-8 w-8 text-primary" />, href: "#" },
+    { title: "Academic Calendar", icon: <Calendar className="h-8 w-8 text-primary" />, href: "/student/calendar" },
+    { title: "Attendance Tracking", icon: <CheckCircle2 className="h-8 w-8 text-primary" />, href: "/student/attendance" },
+    { title: "Fee Payment", icon: <Wallet className="h-8 w-8 text-primary" />, href: "/student/fees" },
+    { title: "Exam Forms", icon: <ClipboardEdit className="h-8 w-8 text-primary" />, href: "/student/exams" },
+    { title: "Document Submission", icon: <FileUp className="h-8 w-8 text-primary" />, href: "/student/documents" },
 ];
 
 const user = {
-    name: 'Alex Johnson',
-    email: 'alex.j@codecortex.edu',
+    name: 'Rohan Sharma',
+    email: 'rohan.s@codecortex.edu',
     avatar: 'https://i.pravatar.cc/150?u=student',
     role: 'Student',
     studentId: 'C2024-123'

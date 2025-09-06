@@ -12,8 +12,8 @@ const navItems = [
 ];
 
 const user = {
-  name: 'Sarah Johnson',
-  email: 's.johnson@email.com',
+  name: 'Suresh Sharma',
+  email: 's.sharma@email.com',
   avatar: 'https://i.pravatar.cc/150?u=parent',
 };
 

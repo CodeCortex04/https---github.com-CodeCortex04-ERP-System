@@ -7,21 +7,21 @@ import { Button } from '@/components/ui/button';
 const stats = [
   { title: 'Total Students', value: '1,250', icon: <Users className="h-6 w-6 text-muted-foreground" /> },
   { title: 'Total Faculty', value: '75', icon: <BookUser className="h-6 w-6 text-muted-foreground" /> },
-  { title: 'Revenue (This Month)', value: '$54,300', icon: <CircleDollarSign className="h-6 w-6 text-muted-foreground" /> },
+  { title: 'Revenue (This Month)', value: '₹45,00,000', icon: <CircleDollarSign className="h-6 w-6 text-muted-foreground" /> },
   { title: 'Documents to Verify', value: '15', icon: <FileCheck className="h-6 w-6 text-muted-foreground" /> },
 ];
 
 const features = [
-  { title: 'Faculty & Student Management', icon: <Users className="h-8 w-8 text-primary" />, href: '#' },
-  { title: 'Fee Collection Overview', icon: <CircleDollarSign className="h-8 w-8 text-primary" />, href: '#' },
-  { title: 'Results & Analytics', icon: <BarChartBig className="h-8 w-8 text-primary" />, href: '#' },
-  { title: 'Document Verification', icon: <FileCheck className="h-8 w-8 text-primary" />, href: '#' },
-  { title: 'System Reports', icon: <FileText className="h-8 w-8 text-primary" />, href: '#' },
+  { title: 'Faculty & Student Management', icon: <Users className="h-8 w-8 text-primary" />, href: '/admin/management' },
+  { title: 'Fee Collection Overview', icon: <CircleDollarSign className="h-8 w-8 text-primary" />, href: '/admin/fees' },
+  { title: 'Results & Analytics', icon: <BarChartBig className="h-8 w-8 text-primary" />, href: '/admin/analytics' },
+  { title: 'Document Verification', icon: <FileCheck className="h-8 w-8 text-primary" />, href: '/admin/documents' },
+  { title: 'System Reports', icon: <FileText className="h-8 w-8 text-primary" />, href: '/admin/reports' },
 ];
 
 const user = {
-  name: 'Admin User',
-  email: 'admin@codecortex.edu',
+  name: 'Prakash Sharma',
+  email: 'p.sharma@codecortex.edu',
   avatar: 'https://i.pravatar.cc/150?u=admin',
   role: 'Administrator',
 };

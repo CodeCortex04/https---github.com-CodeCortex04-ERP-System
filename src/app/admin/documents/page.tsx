@@ -7,10 +7,10 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { MoreHorizontal, Download, Eye, CheckCircle, XCircle } from "lucide-react";
 
 const documents = [
-  { id: 'DOC001', studentName: 'Alex Johnson', docType: '12th Marksheet', submitted: '2023-05-10', status: 'Pending' },
-  { id: 'DOC002', studentName: 'Maria Garcia', docType: 'Transfer Certificate', submitted: '2023-05-09', status: 'Verified' },
-  { id: 'DOC003', studentName: 'James Smith', docType: 'Identity Proof', submitted: '2023-05-08', status: 'Rejected' },
-  { id: 'DOC004', studentName: 'Patricia Brown', docType: '10th Marksheet', submitted: '2023-05-07', status: 'Pending' },
+  { id: 'DOC001', studentName: 'Rohan Sharma', docType: '12th Marksheet', submitted: '2023-05-10', status: 'Pending' },
+  { id: 'DOC002', studentName: 'Priya Patel', docType: 'Transfer Certificate', submitted: '2023-05-09', status: 'Verified' },
+  { id: 'DOC003', studentName: 'Amit Singh', docType: 'Identity Proof', submitted: '2023-05-08', status: 'Rejected' },
+  { id: 'DOC004', studentName: 'Sunita Gupta', docType: '10th Marksheet', submitted: '2023-05-07', status: 'Pending' },
 ];
 
 export default function DocumentsPage() {
