@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
-import { User, BarChart, CalendarCheck, Wallet, MessageCircle } from 'lucide-react';
+import { LayoutDashboard, TrendingUp, CalendarCheck, Wallet, MessageCircle, BookOpen } from 'lucide-react';
 import DashboardLayout from '@/components/common/DashboardLayout';
 
 const navItems = [
-  { label: 'My Child', href: '/parent', icon: <User /> },
-  { label: 'Grades', href: '/parent/grades', icon: <BarChart /> },
-  { label: 'Attendance', href: '/parent/attendance', icon: <CalendarCheck /> },
-  { label: 'Fees', href: '/parent/fees', icon: <Wallet /> },
-  { label: 'Messages', href: '/parent/messages', icon: <MessageCircle /> },
+  { label: 'Dashboard', href: '/parent', icon: <LayoutDashboard /> },
+  { label: 'Academic Progress', href: '/parent/progress', icon: <TrendingUp /> },
+  { label: 'Attendance Monitoring', href: '/parent/attendance', icon: <CalendarCheck /> },
+  { label: 'Fee Status', href: '/parent/fees', icon: <Wallet /> },
+  { label: 'Communication', href: '/parent/communication', icon: <MessageCircle /> },
+  { label: 'Results Overview', href: '/parent/results', icon: <BookOpen /> },
 ];
 
 const user = {

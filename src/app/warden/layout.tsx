@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
-import { Home, Users, Wrench, Utensils, ShieldAlert } from 'lucide-react';
+import { Home, CircleDollarSign, BadgeCheck, Users, AreaChart, LayoutDashboard } from 'lucide-react';
 import DashboardLayout from '@/components/common/DashboardLayout';
 
 const navItems = [
-  { label: 'Hostel Dashboard', href: '/warden', icon: <Home /> },
-  { label: 'Resident Management', href: '/warden/residents', icon: <Users /> },
-  { label: 'Maintenance', href: '/warden/maintenance', icon: <Wrench /> },
-  { label: 'Mess Management', href: '/warden/mess', icon: <Utensils /> },
-  { label: 'Complaints', href: '/warden/complaints', icon: <ShieldAlert /> },
+  { label: 'Dashboard', href: '/warden', icon: <LayoutDashboard /> },
+  { label: 'Hostel Management', href: '/warden/hostels', icon: <Home /> },
+  { label: 'Fee Collection', href: '/warden/fees', icon: <CircleDollarSign /> },
+  { label: 'Gate Pass Approvals', href: '/warden/gatepass', icon: <BadgeCheck /> },
+  { label: 'Student Information', href: '/warden/students', icon: <Users /> },
+  { label: 'Occupancy Reports', href: '/warden/reports', icon: <AreaChart /> },
 ];
 
 const user = {

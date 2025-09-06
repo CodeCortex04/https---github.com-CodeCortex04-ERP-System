@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
-import { LayoutDashboard, Book, ClipboardCheck, Calendar, Wallet } from 'lucide-react';
+import { LayoutDashboard, Calendar, CheckCircle2, Wallet, ClipboardEdit, FileUp } from 'lucide-react';
 import DashboardLayout from '@/components/common/DashboardLayout';
 
 const navItems = [
   { label: 'Dashboard', href: '/student', icon: <LayoutDashboard /> },
-  { label: 'My Courses', href: '/student/courses', icon: <Book /> },
-  { label: 'My Grades', href: '/student/grades', icon: <ClipboardCheck /> },
-  { label: 'Schedule', href: '/student/schedule', icon: <Calendar /> },
-  { label: 'Fees', href: '/student/fees', icon: <Wallet /> },
+  { label: 'Academic Calendar', href: '/student/calendar', icon: <Calendar /> },
+  { label: 'Attendance Tracking', href: '/student/attendance', icon: <CheckCircle2 /> },
+  { label: 'Fee Payment', href: '/student/fees', icon: <Wallet /> },
+  { label: 'Exam Forms', href: '/student/exams', icon: <ClipboardEdit /> },
+  { label: 'Document Submission', href: '/student/documents', icon: <FileUp /> },
 ];
 
 const user = {
